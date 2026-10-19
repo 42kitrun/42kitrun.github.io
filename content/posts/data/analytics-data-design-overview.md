@@ -180,7 +180,7 @@ Kimball은 스노우플레이크를 피하라고 권한다. 비즈니스 사용�
 메달리온 아키텍처는 Databricks가 레이크하우스의 데이터 설계 패턴으로 제시한 방식이다. Bronze → Silver → Gold로 갈수록 데이터의 품질과 구조가 좋아지도록 세 계층을 나눈다. Databricks는 이를 권장 모범 사례로 소개하지만 필수 사항은 아니라고 설명한다.
 
 ```mermaid
-flowchart LR
+flowchart TB
     SRC[원천 시스템<br/>서비스 DB, 로그, API] -->|수집| B[Bronze<br/>원본 그대로]
     B -->|정제·중복 제거·타입 변환| S[Silver<br/>검증된 데이터]
     S -->|비즈니스 집계·차원 모델| G[Gold<br/>분석·리포트용]
