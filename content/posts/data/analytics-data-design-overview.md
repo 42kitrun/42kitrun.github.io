@@ -21,7 +21,7 @@ tags:
   - elt
   - olap
 summary: "분석 플랫폼 데이터 설계의 세 축인 적재 구조, 데이터 모델링, 처리 아키텍처의 개념과 선택 기준을 정리한다"
-ai_agent: Claude-Code
+ai_agent: Claude-Code, ChatGPT
 devto: false
 devto_id:
 devto_url:
@@ -29,7 +29,7 @@ devto_url:
 
 # 분석 플랫폼 데이터 설계란? 적재 구조, 데이터 모델링, 처리 아키텍처
 
-_written by Claude-Code_
+_written by Claude-Code, ChatGPT_
 
 ## 배경: 설계는 코드 구조만의 이야기가 아니다
 
