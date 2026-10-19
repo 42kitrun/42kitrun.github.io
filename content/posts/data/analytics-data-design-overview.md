@@ -57,7 +57,7 @@ _written by Claude-Code_
 |------|-----------------|-------------------|
 | 주 작업 | 건 단위 읽기·쓰기 | 대량 읽기·집계 |
 | 설계 방향 | 정규화 | 비정규화, 차원 모델 |
-| 저장 방식 | 행 기반(row) | 열 기반(columnar) |
+| 저장 방식 | 주로 행 기반(row) | 주로 열 기반(columnar) |
 | 사용자 | 애플리케이션 | 분석가, BI 도구, ML |
 
 목적이 다르므로 설계 기준도 달라진다. 아래 세 축은 모두 OLAP 관점의 결정이다.
@@ -66,36 +66,36 @@ _written by Claude-Code_
 
 ### 데이터 웨어하우스 (Data Warehouse)
 
-정제된 정형 데이터를 테이블로 저장하는 분석 전용 DB다. 데이터를 넣기 전에 스키마를 정하는 **schema-on-write** 방식을 쓴다. SQL로 바로 분석할 수 있고 성능과 일관성이 좋지만, 정형 데이터 중심이고 저장 비용이 높은 편이다. Snowflake, BigQuery, Redshift가 대표적이다.
+정제된 정형 데이터를 테이블로 저장하는 분석 전용 DB다. 데이터를 넣기 전에 스키마를 정하는 **schema-on-write** 방식을 쓴다. SQL로 바로 집계하고 BI 도구와 연결하기 좋지만, 로그 원본이나 이미지 같은 비정형 데이터를 파일 그대로 보관하는 용도에는 맞지 않는다. Snowflake, BigQuery, Amazon Redshift가 대표적이다.
 
 ### 데이터 레이크 (Data Lake)
 
-S3 같은 오브젝트 스토리지에 원본 데이터를 형태 그대로 저장한다. 로그, JSON, 이미지까지 담을 수 있고 저장 비용이 낮다. 읽을 때 스키마를 해석하는 **schema-on-read** 방식이다. 유연한 대신 관리하지 않으면 무엇이 어디 있는지 모르는 **데이터 늪(data swamp)** 이 되기 쉽고, 트랜잭션과 갱신 처리가 약하다.
+S3 같은 오브젝트 스토리지에 원본 데이터를 형태 그대로 저장한다. 로그, JSON, 이미지까지 담을 수 있고 대용량을 저렴하게 저장할 수 있다. 읽을 때 스키마를 해석하는 **schema-on-read** 방식이다. 유연한 대신 관리하지 않으면 무엇이 어디 있는지 모르는 **데이터 늪(data swamp)** 이 되기 쉽고, 트랜잭션과 갱신 처리가 약하다.
 
 ### 레이크하우스 (Lakehouse)
 
-데이터 레이크의 저렴한 스토리지 위에 웨어하우스의 기능을 얹은 구조다. 핵심은 Delta Lake, Apache Iceberg, Apache Hudi 같은 **오픈 테이블 포맷**이다. 이 포맷이 파일 위에 메타데이터 계층을 두어 ACID 트랜잭션, 스키마 진화, 과거 시점 조회(time travel)를 지원한다.
+데이터 레이크의 유연하고 저렴한 스토리지 위에 웨어하우스식 관리 기능을 얹어, BI와 ML이 같은 데이터를 쓰게 하는 구조다. 핵심은 Delta Lake, Apache Iceberg, Apache Hudi 같은 **오픈 테이블 포맷**이다. 이 포맷은 데이터 파일 위에 메타데이터 계층을 두어 트랜잭션, 스키마 검증과 변경, 과거 시점 조회(time travel)를 지원한다. 예를 들어 Iceberg는 메타데이터 파일을 원자적으로 교체하는 방식으로 커밋하고, 동시 쓰기는 낙관적 동시성 제어로 처리한다.
 
 | 구분 | 웨어하우스 | 레이크 | 레이크하우스 |
 |------|-----------|--------|-------------|
-| 데이터 형태 | 정형 | 정형·반정형·비정형 | 정형·반정형·비정형 |
-| 스키마 | write 시점 | read 시점 | write 시점 적용 가능 |
-| 트랜잭션 | 지원 | 약함 | 테이블 포맷으로 지원 |
-| 비용 | 높음 | 낮음 | 낮음~중간 |
-| 주 용도 | BI, 리포트 | 원본 보관, ML | BI와 ML 통합 |
+| 데이터 형태 | 정형 중심 (반정형 일부 지원) | 정형·반정형·비정형 | 정형·반정형·비정형 |
+| 스키마 | write 시점 | read 시점 | write 시점 검증 지원 |
+| 저장소 | 웨어하우스 관리 저장소 | 오브젝트 스토리지 | 오브젝트 스토리지 + 테이블 포맷 |
+| 트랜잭션 | 지원 | 파일 단위라 약함 | 테이블 포맷으로 지원 |
+| 주 용도 | BI, 리포트 | 원본 보관, ML | BI와 ML을 한 저장소에서 |
 
-**선택 기준**: 정형 데이터 위주로 BI 리포트가 핵심이면 웨어하우스로 충분하다. 비정형 데이터와 ML 워크로드가 함께 있고 저장 비용이 중요하면 레이크하우스를 검토한다. 레이크 단독 구조는 원본 보관 계층으로 쓰는 경우가 많다.
+**선택 기준**: 정형 데이터 위주로 BI 리포트가 핵심이면 웨어하우스로 충분하다. 비정형 데이터와 ML 워크로드가 함께 있고 오브젝트 스토리지 하나로 통합하고 싶다면 레이크하우스를 검토한다. 레이크만 두는 구조라면 품질 관리와 갱신·삭제 처리를 별도로 해결해야 한다.
 
 ## 2. 데이터 모델링: 데이터를 어떤 모양으로 두는가
 
-적재 위치가 정해지면 그 안의 테이블 구조를 정해야 한다. 분석 플랫폼에서 가장 널리 쓰는 방법은 Ralph Kimball이 정리한 **차원 모델링(Dimensional Modeling)** 이다.
+적재 위치가 정해지면 그 안의 테이블 구조를 정해야 한다. 분석 플랫폼의 대표적인 모델링 방법은 Ralph Kimball이 정리한 **차원 모델링(Dimensional Modeling)** 이다.
 
 ### 팩트와 차원
 
 - **팩트 테이블(Fact)**: 측정 대상인 사건을 기록한다. 주문 금액, 수량처럼 집계할 숫자가 들어간다.
 - **차원 테이블(Dimension)**: 사건을 설명하는 맥락이다. 고객, 상품, 날짜, 지역처럼 "누가, 무엇을, 언제, 어디서"에 해당한다.
 
-모델링에서 가장 먼저 정할 것은 **그레인(grain)**, 즉 팩트 테이블 한 행이 무엇을 뜻하는지다. "주문 1건"인지 "주문 상품 1개"인지에 따라 집계 결과가 달라진다. 그레인이 모호하면 매출이 두 번 더해지는 문제가 생긴다.
+모델링에서 가장 먼저 정할 것은 **그레인(grain)**, 즉 팩트 테이블 한 행이 정확히 무엇을 뜻하는지다. Kimball은 그레인 선언을 차원 설계의 핵심 단계로 본다. "주문 1건"인지 "주문 상품 1개"인지에 따라 집계 결과가 달라진다. 그레인이 모호하면 매출이 두 번 더해지는 문제가 생긴다.
 
 ### 스타 스키마 (Star Schema)
 
@@ -134,13 +134,13 @@ erDiagram
 | 조인 수 | 적음 | 많음 |
 | 쿼리 성능 | 유리 | 상대적으로 불리 |
 | 저장 공간·중복 | 중복 있음 | 중복 적음 |
-| 적합한 경우 | 대부분의 BI 분석 | 차원이 크고 계층이 깊을 때 |
+| 이해하기 | 쉬움 | 계층을 따라가야 해서 어려움 |
 
-열 기반 저장소는 압축률이 높아 중복 저장 비용이 크지 않다. 그래서 요즘은 스타 스키마를 기본으로 두고, 꼭 필요한 차원만 분리하는 방식이 일반적이다.
+Kimball은 스노우플레이크를 피하라고 권한다. 비즈니스 사용자가 이해하고 탐색하기 어렵고 쿼리 성능에도 불리할 수 있기 때문이다. 비정규화한 차원 테이블도 스노우플레이크와 똑같은 정보를 담을 수 있다. 그래서 차원 모델링의 기본값은 스타 스키마이고, 스노우플레이크는 분리할 이유가 분명할 때만 선택한다.
 
 ### 변하는 차원 다루기 (SCD)
 
-고객이 서울에서 부산으로 이사하면 과거 주문의 지역은 어디로 집계해야 할까? 이처럼 시간에 따라 변하는 차원을 **SCD(Slowly Changing Dimension)** 라고 한다. 값을 덮어쓰는 Type 1, 새 행을 추가하고 유효 기간을 기록해 이력을 보존하는 Type 2가 가장 많이 쓰인다. 이 결정도 모델링 단계에서 내려야 한다.
+고객이 서울에서 부산으로 이사하면 과거 주문의 지역은 어디로 집계해야 할까? 이처럼 시간에 따라 변하는 차원을 **SCD(Slowly Changing Dimension)** 라고 한다. 대표적인 방식은 두 가지다. Type 1은 기존 값을 새 값으로 덮어쓴다. 단순하지만 이력이 사라진다. Type 2는 바뀐 값으로 새 행을 추가하고 유효 시작일, 유효 종료일, 현재 행 여부를 함께 기록해 이력을 보존한다. 이 결정도 모델링 단계에서 내려야 한다.
 
 ## 3. 처리 아키텍처: 데이터가 어떤 경로로 흐르는가
 
@@ -150,25 +150,25 @@ erDiagram
 
 - **전체 적재(Full Load)**: 매번 테이블 전체를 복사한다. 단순하지만 데이터가 커지면 비효율적이다.
 - **증분 적재(Incremental Load)**: `updated_at` 같은 기준 컬럼으로 바뀐 행만 가져온다. 삭제된 행은 감지하기 어렵다.
-- **CDC(Change Data Capture)**: DB의 변경 로그(binlog, WAL)를 읽어 삽입·수정·삭제를 모두 이벤트로 받는다. Debezium이 대표적이다.
+- **CDC(Change Data Capture)**: DB의 변경 로그를 읽어 행 단위 삽입·수정·삭제를 이벤트로 받는다. 대표 도구인 Debezium은 MySQL에서는 binlog를, PostgreSQL에서는 WAL의 논리적 디코딩(logical decoding)을 읽는다. 처음 시작할 때는 기존 데이터를 스냅샷으로 가져온 뒤 변경분을 이어 받는다.
 
-가져온 데이터를 변환한 뒤 적재하면 **ETL**, 먼저 적재하고 웨어하우스 안에서 변환하면 **ELT**다. 클라우드 웨어하우스의 연산 성능이 좋아지면서 ELT와 dbt 조합이 널리 쓰인다.
+가져온 데이터를 변환한 뒤 적재하면 **ETL**, 먼저 적재하고 웨어하우스 안에서 변환하면 **ELT**다. dbt는 이미 적재된 데이터를 SQL `select` 문으로 변환하는 도구로, ELT의 T(변환) 단계를 맡는다.
 
 ### 배치 처리와 스트리밍 처리
 
 - **배치(Batch)**: 일정 주기로 쌓인 데이터를 한꺼번에 처리한다. 매일 새벽 전날 매출을 집계하는 식이다. 단순하고 재처리가 쉽다. Airflow 같은 오케스트레이터로 스케줄을 관리한다.
-- **스트리밍(Streaming)**: 이벤트가 들어오는 즉시 처리한다. 실시간 이상 거래 탐지처럼 지연이 짧아야 할 때 쓴다. Kafka로 이벤트를 받고 Flink나 Spark Structured Streaming으로 처리한다. 운영 난이도와 비용이 높다.
+- **스트리밍(Streaming)**: 이벤트가 들어오는 즉시 처리한다. 실시간 이상 거래 탐지처럼 지연이 짧아야 할 때 쓴다. Kafka로 이벤트를 받고 Flink나 Spark Structured Streaming으로 처리한다. 상태 관리, 늦게 도착한 이벤트 처리처럼 배치보다 고려할 요소가 많다.
 
-두 방식을 함께 쓰는 대표 구조가 두 가지 있다.
+배치와 스트리밍의 관계를 정리한 대표 구조가 두 가지 있다.
 
-- **람다 아키텍처(Lambda)**: 정확한 결과를 내는 배치 계층과 빠른 결과를 내는 스피드 계층을 따로 두고, 조회할 때 합친다. 같은 로직을 두 번 구현해야 하는 부담이 있다.
-- **카파 아키텍처(Kappa)**: 모든 데이터를 스트림으로 처리하고, 재처리가 필요하면 이벤트 로그를 처음부터 다시 흘린다. 코드가 하나로 줄지만 스트림 처리 역량이 전제된다.
+- **람다 아키텍처(Lambda)**: Nathan Marz가 제안한 구조다. 전체 데이터로 정확한 결과를 다시 계산하는 배치 계층, 최근 데이터를 빠르게 반영하는 스피드 계층, 배치 결과를 조회할 수 있게 하는 서빙 계층으로 나뉜다. 조회할 때 배치 결과와 실시간 결과를 합친다. 같은 변환 로직을 배치와 스트림 양쪽에 두 번 구현해야 하는 부담이 있다.
+- **카파 아키텍처(Kappa)**: Jay Kreps가 2014년 글 "Questioning the Lambda Architecture"에서 대안으로 제시한 구조다. 모든 처리를 스트림 하나로 하고, 입력 로그 전체를 Kafka 등에 보존한다. 로직이 바뀌면 새 스트림 작업이 로그를 처음부터 다시 읽어 새 결과 테이블을 만들고, 따라잡으면 그 테이블로 전환한다.
 
 **선택 기준**: 요구 지연 시간부터 확인한다. 하루나 한 시간 단위 지연이 허용되면 배치로 시작하는 것이 합리적이다. 실시간 요구는 실제로 필요한 지표에만 한정해서 스트리밍을 붙인다.
 
 ### 메달리온 아키텍처 (Medallion Architecture)
 
-메달리온 아키텍처는 데이터를 정제 수준에 따라 세 계층으로 나누는 방법이다. 레이크하우스에서 주로 쓰인다.
+메달리온 아키텍처는 Databricks가 레이크하우스의 데이터 설계 패턴으로 제시한 방식이다. Bronze → Silver → Gold로 갈수록 데이터의 품질과 구조가 좋아지도록 세 계층을 나눈다. Databricks는 이를 권장 모범 사례로 소개하지만 필수 사항은 아니라고 설명한다.
 
 ```mermaid
 flowchart LR
@@ -179,11 +179,11 @@ flowchart LR
     G --> ML[ML 모델]
 ```
 
-- **Bronze**: 원천 데이터를 변형 없이 저장한다. 문제가 생기면 여기서부터 다시 처리할 수 있다.
-- **Silver**: 중복 제거, 타입 통일, 결측 처리, 여러 원천의 키 통합을 거친 데이터다. 품질 검증은 이 계층에서 주로 이루어진다.
-- **Gold**: 비즈니스 목적에 맞게 집계하거나 차원 모델로 만든 데이터다. 앞에서 본 스타 스키마가 이 계층에 놓인다.
+- **Bronze**: 원천 데이터를 원래 형태 그대로, 검증을 최소화해 저장한다. 재처리와 감사(audit)의 기준점이 된다.
+- **Silver**: 정제, 검증, 중복 제거, 타입 변환, 조인을 거친 데이터다. 데이터 품질 규칙은 주로 이 계층에서 적용한다.
+- **Gold**: 분석, 대시보드, ML에 맞게 집계하거나 필터링한 데이터다. Databricks 문서는 이 계층에서 차원 모델을 구성하는 방식을 소개한다. 앞에서 본 스타 스키마가 여기에 놓인다.
 
-메달리온은 처리 방식(배치·스트리밍)과 별개의 개념이다. 각 계층 사이의 이동은 배치로도, 스트리밍으로도 구현할 수 있다.
+메달리온은 처리 방식(배치·스트리밍)과 별개의 개념이다. Databricks 문서도 Bronze 적재가 배치와 스트리밍을 어떤 조합으로든 쓸 수 있다고 설명한다.
 
 ## 세 축은 함께 결정된다
 
@@ -216,8 +216,20 @@ flowchart LR
 
 ## 관련 글
 
-- [[data/data-governance-overview|데이터 거버넌스란?]]
-- [[data/data-quality-measurement|데이터 품질 측정]]
-- [[data/data-catalog-lineage|데이터 카탈로그와 데이터 리니지]]
-- [[data/etl-data-mart-reverse-etl|Reverse ETL과 Data Mart]]
+- [[data/data-governance-overview|데이터 거버넌스 — 전체 지형과 왜 필요한가]]
+- [[data/data-quality-measurement|데이터 품질 — 측정 방법과 품질 정의서]]
+- [[data/data-catalog-lineage|데이터 카탈로그와 계보 — 실무 도구]]
+- [[data/etl-data-mart-reverse-etl|Reverse ETL과 Data Mart — 데이터를 현업으로 되돌리는 법]]
 - [[architecture/domain-modeling-understanding-domain-before-system|Domain Modeling: 시스템보다 먼저 도메인을 이해하라]]
+
+## 참고 자료
+
+- Kimball Group, [Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) (Grain, Snowflaked Dimensions, SCD Type 1·2)
+- Databricks, [What is the medallion lakehouse architecture?](https://docs.databricks.com/aws/en/lakehouse/medallion)
+- Databricks, [Data Lakehouse](https://www.databricks.com/glossary/data-lakehouse)
+- Apache Iceberg, [Reliability](https://iceberg.apache.org/docs/latest/reliability/)
+- Delta Lake, [Introduction](https://docs.delta.io/latest/delta-intro.html)
+- Apache Hudi, [Overview](https://hudi.apache.org/docs/overview/)
+- Debezium, [MySQL Connector](https://debezium.io/documentation/reference/stable/connectors/mysql.html), [PostgreSQL Connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html)
+- dbt, [What is dbt?](https://docs.getdbt.com/docs/introduction)
+- Jay Kreps, [Questioning the Lambda Architecture](https://www.oreilly.com/radar/questioning-the-lambda-architecture/) (O'Reilly Radar, 2014)
