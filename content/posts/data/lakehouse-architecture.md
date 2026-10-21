@@ -108,3 +108,26 @@ flowchart LR
 4. **저장과 검색**: 벡터를 테이블 컬럼으로 저장하거나 벡터 인덱스를 만든다. 유사 문서 검색이나 RAG 같은 AI 활용은 여기서 시작한다.
 
 벡터 DB를 반드시 따로 둘 필요는 없다. 벡터도 숫자 배열이므로 레이크하우스 테이블에 함께 저장할 수 있다. 대량의 실시간 유사도 검색이 필요하면 그때 Milvus, Qdrant, pgvector 같은 전용 시스템을 붙인다. 어느 쪽이든 원본과 추출 결과는 레이크하우스에 남기 때문에, 리포트와 AI가 같은 출처의 데이터를 쓴다.
+
+## 정리
+
+레이크하우스는 **싸게 보관하고, 안전하게 관리하고, 다양하게 분석하는** 구조다.
+
+- 객체 스토리지가 비용을 낮춘다.
+- 테이블 포맷과 카탈로그가 웨어하우스 수준의 신뢰성을 만든다.
+- 추출과 임베딩 단계를 더하면 비정형 데이터도 리포트와 AI에 쓸 수 있다.
+
+정형 데이터 위주의 BI가 전부라면 웨어하우스로 충분하다. 비정형 데이터와 AI 활용이 함께 있고 저장소를 하나로 합치고 싶다면 레이크하우스를 검토한다.
+
+## 관련 글
+
+- [[data/analytics-data-design-overview|분석 플랫폼 데이터 설계란? 적재 구조, 데이터 모델링, 처리 아키텍처]]
+- [[data/data-catalog-lineage|데이터 카탈로그와 계보 — 실무 도구]]
+- [[data/data-governance-overview|데이터 거버넌스 — 전체 지형과 왜 필요한가]]
+
+## 참고 자료
+
+- Databricks, [Data Lakehouse](https://www.databricks.com/glossary/data-lakehouse)
+- Apache Iceberg, [Reliability](https://iceberg.apache.org/docs/latest/reliability/), [Evolution](https://iceberg.apache.org/docs/latest/evolution/)
+- Delta Lake, [Introduction](https://docs.delta.io/latest/delta-intro.html)
+- Apache Hudi, [Overview](https://hudi.apache.org/docs/overview/)
