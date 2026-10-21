@@ -197,5 +197,5 @@ React Native 실행 흐름:
 
 ## 관련 글
 
-- [[mobile/how-react-native-runs|HW부터 React Native까지 — 모바일 앱 실행 구조]]
-- [[mobile/react-native-metro-debug-prod|Metro 번들러와 React Native 앱 실행 구조]]
+- [[how-react-native-runs|HW부터 React Native까지 — 모바일 앱 실행 구조]]
+- [[react-native-metro-debug-prod|Metro 번들러와 React Native 앱 실행 구조]]

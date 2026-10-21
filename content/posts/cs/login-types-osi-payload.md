@@ -128,6 +128,6 @@ function withAuthPayload(string $email, string $password, ?string $authToken = n
 
 ## 관련 글
 
-- [[security/signing-vs-encryption|서명과 암호화는 다르다]]
-- [[security/https-ssl-certificate|HTTPS와 SSL 인증서 적용 흐름]]
-- [[security/data-encryption-types|암호화 유형 — 대칭키, 비대칭키, 해시 함수]]
+- [[signing-vs-encryption|서명과 암호화는 다르다]]
+- [[https-ssl-certificate|HTTPS와 SSL 인증서 적용 흐름]]
+- [[data-encryption-types|암호화 유형 — 대칭키, 비대칭키, 해시 함수]]

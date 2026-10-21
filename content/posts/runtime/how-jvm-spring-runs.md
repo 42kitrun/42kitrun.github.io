@@ -351,5 +351,5 @@ GET /users 요청
 
 ## 관련 글
 
-- [[runtime/how-native-code-runs|HW부터 네이티브 코드까지 — C/C++/Rust/Go 실행 구조]]
-- [[runtime/c-language-compilation|C 언어 프로그램은 어떻게 실행될까?]]
+- [[how-native-code-runs|HW부터 네이티브 코드까지 — C/C++/Rust/Go 실행 구조]]
+- [[c-language-compilation|C 언어 프로그램은 어떻게 실행될까?]]

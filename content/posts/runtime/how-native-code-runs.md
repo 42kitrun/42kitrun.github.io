@@ -227,6 +227,6 @@ MIR 단계에서:
 
 ## 관련 글
 
-- [[runtime/c-language-compilation|C 언어 프로그램은 어떻게 실행될까?]]
-- [[runtime/program-driver-engine|프로그램, 드라이버, 엔진의 관계]]
-- [[runtime/how-python-runs|HW부터 Python 스크립트까지 — CPython 실행 구조]]
+- [[c-language-compilation|C 언어 프로그램은 어떻게 실행될까?]]
+- [[program-driver-engine|프로그램, 드라이버, 엔진의 관계]]
+- [[how-python-runs|HW부터 Python 스크립트까지 — CPython 실행 구조]]

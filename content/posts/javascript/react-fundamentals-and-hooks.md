@@ -271,6 +271,6 @@ React (웹)
 
 ## 참고
 
-- [[javascript/how-javascript-runs|자바스크립트는 어떻게 실행되는가]]
-- [[mobile/how-react-native-runs|React Native는 어떻게 실행되는가]]
-- [[mobile/react-native-hermes-runtime|React Native Hermes 런타임]]
+- [[how-javascript-runs|자바스크립트는 어떻게 실행되는가]]
+- [[how-react-native-runs|React Native는 어떻게 실행되는가]]
+- [[react-native-hermes-runtime|React Native Hermes 런타임]]

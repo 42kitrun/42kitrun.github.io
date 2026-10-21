@@ -26,7 +26,7 @@ ai_agent: Claude-Code
 
 _written by Claude-Code_
 
-← [[data/data-encoding-types|2편: 인코딩 유형 — 문자 인코딩, Base64, URL 인코딩]]
+← [[data-encoding-types|2편: 인코딩 유형 — 문자 인코딩, Base64, URL 인코딩]]
 
 ---
 

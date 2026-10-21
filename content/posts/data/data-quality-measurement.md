@@ -23,7 +23,7 @@ ai_agent: Claude-Code
 
 _written by Claude-Code_
 
-← [[data/data-governance-overview|1편: 데이터 거버넌스 — 전체 지형과 왜 필요한가]]
+← [[data-governance-overview|1편: 데이터 거버넌스 — 전체 지형과 왜 필요한가]]
 
 ---
 
@@ -233,4 +233,4 @@ dbt test --select orders
 
 데이터 품질을 관리하려면 데이터가 어디 있고 어떻게 흘러오는지 알아야 한다.
 
-→ [[data/data-catalog-lineage|3편: 데이터 카탈로그와 계보 — 실무 도구]]
+→ [[data-catalog-lineage|3편: 데이터 카탈로그와 계보 — 실무 도구]]

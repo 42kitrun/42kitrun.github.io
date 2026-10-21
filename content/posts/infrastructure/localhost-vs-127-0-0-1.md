@@ -186,6 +186,6 @@ localhost  = 이름 (hosts 파일에서 해석, L7)
 
 ## 관련 글
 
-- [[infrastructure/unix-domain-socket|Unix Domain Socket — 루프백보다 빠른 IPC]]
-- [[infrastructure/dns-records|이메일이 스팸함으로 가는 이유 — DNS 레코드]]
-- [[infrastructure/web-infrastructure-loadbalancer-gateway-cdn-webserver|웹 인프라 — CDN, 로드밸런서, 웹서버의 역할]]
+- [[unix-domain-socket|Unix Domain Socket — 루프백보다 빠른 IPC]]
+- [[dns-records|이메일이 스팸함으로 가는 이유 — DNS 레코드]]
+- [[web-infrastructure-loadbalancer-gateway-cdn-webserver|웹 인프라 — CDN, 로드밸런서, 웹서버의 역할]]

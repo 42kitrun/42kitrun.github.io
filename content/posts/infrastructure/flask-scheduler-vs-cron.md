@@ -153,4 +153,4 @@ APScheduler는 다중 서버에서 중복 실행을 막으려면 **JobStore를 R
 
 ## 관련 글
 
-- [[infrastructure/dev-vs-production-environment|개발 환경 vs 프로덕션 환경, 무엇이 다른가?]]
+- [[dev-vs-production-environment|개발 환경 vs 프로덕션 환경, 무엇이 다른가?]]

@@ -318,6 +318,6 @@ SoC 트랜지스터 (ON/OFF)
 
 ## 관련 글
 
-- [[javascript/how-javascript-runs|HW부터 JavaScript까지 — V8 엔진 실행 구조]]
-- [[mobile/react-native-hermes-runtime|React Native Hermes 런타임]]
-- [[mobile/react-native-build-ecosystem|React Native 빌드 생태계 핵심 용어]]
+- [[how-javascript-runs|HW부터 JavaScript까지 — V8 엔진 실행 구조]]
+- [[react-native-hermes-runtime|React Native Hermes 런타임]]
+- [[react-native-build-ecosystem|React Native 빌드 생태계 핵심 용어]]

@@ -298,5 +298,5 @@ Bit → Byte → Word → Cache Line → Page처럼 아래가 위를 구성한�
 
 ## 관련 글
 
-- [[data/database-engine|데이터베이스 엔진이란?]]
-- [[infrastructure/web-infrastructure-loadbalancer-gateway-cdn-webserver|웹 인프라 — CDN, 로드밸런서, 웹서버의 역할]]
+- [[database-engine|데이터베이스 엔진이란?]]
+- [[web-infrastructure-loadbalancer-gateway-cdn-webserver|웹 인프라 — CDN, 로드밸런서, 웹서버의 역할]]

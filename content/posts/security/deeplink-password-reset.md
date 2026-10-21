@@ -130,6 +130,6 @@ React Native 기준으로는 `Linking.getInitialURL()` (콜드 스타트)과 `Li
 
 ## 관련 글
 
-- [[security/signing-vs-encryption|서명과 암호화는 다르다]]
-- [[security/https-ssl-certificate|HTTPS와 SSL 인증서 적용 흐름]]
-- [[mobile/android-app-signing|구글 플레이 앱 서명, 한 번에 이해하기]]
+- [[signing-vs-encryption|서명과 암호화는 다르다]]
+- [[https-ssl-certificate|HTTPS와 SSL 인증서 적용 흐름]]
+- [[android-app-signing|구글 플레이 앱 서명, 한 번에 이해하기]]

@@ -127,6 +127,6 @@ Data Mart 없이 Reverse ETL만 쓰면 Warehouse 전체를 직접 쿼리하게 �
 
 ## 관련 글
 
-- [[data/data-governance-overview|데이터 거버넌스란?]]
-- [[data/data-catalog-lineage|데이터 카탈로그와 데이터 리니지]]
-- [[data/data-quality-measurement|데이터 품질 측정]]
+- [[data-governance-overview|데이터 거버넌스란?]]
+- [[data-catalog-lineage|데이터 카탈로그와 데이터 리니지]]
+- [[data-quality-measurement|데이터 품질 측정]]

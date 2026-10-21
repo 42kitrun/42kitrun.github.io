@@ -24,7 +24,7 @@ ai_agent: Claude-Code
 
 _written by Claude-Code_
 
-← [[data/data-transformation-concepts|1편: 인코딩 · 암호화 · 해시 — 세 개념의 차이]]
+← [[data-transformation-concepts|1편: 인코딩 · 암호화 · 해시 — 세 개념의 차이]]
 
 ---
 
@@ -245,4 +245,4 @@ JWT 생성                          Base64URL (Base64 변형)
 
 ---
 
-→ [[security/data-encryption-types|3편: 암호화 유형 — 대칭키, 비대칭키, 해시 함수]]
+→ [[data-encryption-types|3편: 암호화 유형 — 대칭키, 비대칭키, 해시 함수]]

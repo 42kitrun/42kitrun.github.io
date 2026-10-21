@@ -325,8 +325,8 @@ Python 소스 코드
 - [[software-architecture-terms|소프트웨어 아키텍처 용어]] - 컴파일러, 인터프리터 등의 역할
 
 **관련 포스트:**
-- [[runtime/program-driver-engine|프로그램, 드라이버, 엔진의 관계]]
-- [[runtime/c-level-optimization|C 레벨 최적화란?]]
-- [[data/database-engine|데이터베이스 엔진이란?]]
+- [[program-driver-engine|프로그램, 드라이버, 엔진의 관계]]
+- [[c-level-optimization|C 레벨 최적화란?]]
+- [[database-engine|데이터베이스 엔진이란?]]
 
 ---

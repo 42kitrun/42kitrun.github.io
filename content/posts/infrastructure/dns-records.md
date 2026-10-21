@@ -179,4 +179,4 @@ SPF와 DKIM이 **둘 다 통과**하면 DMARC는 아무것도 하지 않는다.
 
 ## 참고
 
-- [[security/https-ssl-certificate|HTTPS와 SSL 인증서 적용 흐름]] — DNS A레코드와 인증서 발급 흐름
+- [[https-ssl-certificate|HTTPS와 SSL 인증서 적용 흐름]] — DNS A레코드와 인증서 발급 흐름

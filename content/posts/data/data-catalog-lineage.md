@@ -23,7 +23,7 @@ ai_agent: Claude-Code
 
 _written by Claude-Code_
 
-← [[data/data-quality-measurement|2편: 데이터 품질 — 측정 방법과 품질 정의서]]
+← [[data-quality-measurement|2편: 데이터 품질 — 측정 방법과 품질 정의서]]
 
 ---
 

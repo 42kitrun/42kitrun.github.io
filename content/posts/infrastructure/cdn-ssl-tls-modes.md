@@ -286,5 +286,5 @@ Cloudflare 공식 문서 기준으로 실무에서 자주 보는 패턴은 아�
 - [Cloudflare Docs - Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/)
 - [Cloudflare Docs - Error 525](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/)
 - [Cloudflare Docs - Error 526](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/)
-- [[security/https-ssl-certificate|HTTPS와 SSL 인증서 적용 흐름]]
-- [[infrastructure/web-infrastructure-loadbalancer-gateway-cdn-webserver|웹 인프라 - CDN, 로드밸런서, Gateway API, 웹서버의 역할과 헤더 기반 트래픽 분기]]
+- [[https-ssl-certificate|HTTPS와 SSL 인증서 적용 흐름]]
+- [[web-infrastructure-loadbalancer-gateway-cdn-webserver|웹 인프라 - CDN, 로드밸런서, Gateway API, 웹서버의 역할과 헤더 기반 트래픽 분기]]

@@ -164,6 +164,6 @@ Upload Key를 잃어버려도 구글에 재발급 요청이 가능하다.
 
 ## 관련 글
 
-- [[security/signing-vs-encryption|서명과 암호화는 다르다]]
-- [[security/data-encryption-types|암호화 유형 — 대칭키, 비대칭키, 해시 함수]]
-- [[security/code-obfuscation-proguard-r8|코드 난독화란? R8/ProGuard와 역난독화]]
+- [[signing-vs-encryption|서명과 암호화는 다르다]]
+- [[data-encryption-types|암호화 유형 — 대칭키, 비대칭키, 해시 함수]]
+- [[code-obfuscation-proguard-r8|코드 난독화란? R8/ProGuard와 역난독화]]

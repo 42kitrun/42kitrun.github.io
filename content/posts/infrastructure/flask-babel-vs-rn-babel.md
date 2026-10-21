@@ -179,4 +179,4 @@ Metro 번들러 → Babel 트랜스파일
 
 ---
 
-→ 관련 글: [[mobile/react-native-hermes-runtime|React Native의 Hermes 런타임이란?]]
+→ 관련 글: [[react-native-hermes-runtime|React Native의 Hermes 런타임이란?]]

@@ -113,4 +113,4 @@ WHERE created_at >= '2025-01-01 00:00:00'
 
 ## 관련 글
 
-- [[data/database-engine|데이터베이스 엔진이란?]]
+- [[database-engine|데이터베이스 엔진이란?]]

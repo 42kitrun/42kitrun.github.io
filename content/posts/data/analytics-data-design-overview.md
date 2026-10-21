@@ -202,7 +202,7 @@ flowchart TB
 2. **적재**: 레이크하우스(오브젝트 스토리지 + Iceberg 테이블)의 Bronze 계층에 원본을 저장한다.
 3. **처리**: 매시간 배치로 Bronze 데이터를 읽어 중복 주문을 제거하고 금액 타입을 맞춰 Silver에 저장한다.
 4. **모델링**: Gold 계층에 `fact_orders`와 `dim_customer`, `dim_product`, `dim_date`로 구성된 스타 스키마를 만든다. 고객 주소는 SCD Type 2로 이력을 보존한다.
-5. **활용**: BI 도구가 Gold 테이블을 읽어 매출 대시보드를 그린다. 필요하면 [[data/etl-data-mart-reverse-etl|Reverse ETL]]로 현업 도구에 되돌려 보낸다.
+5. **활용**: BI 도구가 Gold 테이블을 읽어 매출 대시보드를 그린다. 필요하면 [[etl-data-mart-reverse-etl|Reverse ETL]]로 현업 도구에 되돌려 보낸다.
 
 ## 설계 체크리스트
 
@@ -225,11 +225,11 @@ flowchart TB
 
 ## 관련 글
 
-- [[data/data-governance-overview|데이터 거버넌스 — 전체 지형과 왜 필요한가]]
-- [[data/data-quality-measurement|데이터 품질 — 측정 방법과 품질 정의서]]
-- [[data/data-catalog-lineage|데이터 카탈로그와 계보 — 실무 도구]]
-- [[data/etl-data-mart-reverse-etl|Reverse ETL과 Data Mart — 데이터를 현업으로 되돌리는 법]]
-- [[architecture/domain-modeling-understanding-domain-before-system|Domain Modeling: 시스템보다 먼저 도메인을 이해하라]]
+- [[data-governance-overview|데이터 거버넌스 — 전체 지형과 왜 필요한가]]
+- [[data-quality-measurement|데이터 품질 — 측정 방법과 품질 정의서]]
+- [[data-catalog-lineage|데이터 카탈로그와 계보 — 실무 도구]]
+- [[etl-data-mart-reverse-etl|Reverse ETL과 Data Mart — 데이터를 현업으로 되돌리는 법]]
+- [[domain-modeling-understanding-domain-before-system|Domain Modeling: 시스템보다 먼저 도메인을 이해하라]]
 
 ## 참고 자료
 
