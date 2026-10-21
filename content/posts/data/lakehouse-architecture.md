@@ -37,7 +37,7 @@ _written by Claude-Code, ChatGPT_
 
 ## 배경
 
-[[data/analytics-data-design-overview|분석 플랫폼 데이터 설계]]에서 데이터 아키텍처를 적재 구조, 데이터 모델링, 처리 아키텍처 세 축으로 나눠 봤다. 이번에는 적재 구조 중 하나인 **레이크하우스**를 따로 다룬다.
+[[analytics-data-design-overview|분석 플랫폼 데이터 설계]]에서 데이터 아키텍처를 적재 구조, 데이터 모델링, 처리 아키텍처 세 축으로 나눠 봤다. 이번에는 적재 구조 중 하나인 **레이크하우스**를 따로 다룬다.
 
 요즘 분석 대상은 주문 테이블 같은 정형 데이터만이 아니다. 로그, 문서, 이미지, 음성까지 리포트와 AI에 함께 써야 한다. 이 데이터를 한 저장소에 두고 바로 분석하려고 나온 구조가 레이크하우스다.
 
@@ -121,9 +121,9 @@ flowchart LR
 
 ## 관련 글
 
-- [[data/analytics-data-design-overview|분석 플랫폼 데이터 설계란? 적재 구조, 데이터 모델링, 처리 아키텍처]]
-- [[data/data-catalog-lineage|데이터 카탈로그와 계보 — 실무 도구]]
-- [[data/data-governance-overview|데이터 거버넌스 — 전체 지형과 왜 필요한가]]
+- [[analytics-data-design-overview|분석 플랫폼 데이터 설계란? 적재 구조, 데이터 모델링, 처리 아키텍처]]
+- [[data-catalog-lineage|데이터 카탈로그와 계보 — 실무 도구]]
+- [[data-governance-overview|데이터 거버넌스 — 전체 지형과 왜 필요한가]]
 
 ## 참고 자료
 
